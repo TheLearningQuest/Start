@@ -29,7 +29,7 @@ test('kindergarten, first grade, and the explore list load with unique ids', fun
   assert.equal(Garden.FIRST.length, 52);
   assert.equal(Garden.EXPLORE.length, 40);
   const all = Garden.catalog([]);
-  assert.equal(all.length, 142);
+  assert.equal(all.length, 143);
   const seen = {};
   all.forEach(function (w) {
     assert.equal(seen[w.id], undefined, w.id);
@@ -49,9 +49,9 @@ test('kindergarten, first grade, and the explore list load with unique ids', fun
   assert.equal(Garden.FIRST.every(function (w) { return w.pathway; }), true);
   assert.equal(Garden.EXPLORE.every(function (w) { return w.pathway; }), false);
   const custom = Garden.catalog([{ id: 'c:yacht:1', w: 'yacht', red: [1] }]);
-  assert.equal(custom.length, 143);
-  assert.equal(custom[142].id, 'c:yacht:1');
-  assert.equal(custom[142].pathway, true);
+  assert.equal(custom.length, 144);
+  assert.equal(custom[143].id, 'c:yacht:1');
+  assert.equal(custom[143].pathway, true);
 });
 
 test('mastery takes three first-try days and a miss steps back once', function () {
@@ -179,7 +179,8 @@ test('the weekly block lists each dated week and only accepts the documented sha
   }), [
     { weekOf: '2026-10-19', words: ['far', 'goes'] },
     { weekOf: '2026-10-26', words: ['because', 'very'] },
-    { weekOf: '2026-11-02', words: ['door', 'car'] }
+    { weekOf: '2026-11-02', words: ['door', 'car'] },
+    { weekOf: '2026-12-07', words: ['through'] }
   ]);
   assert.deepEqual(Array.from(Garden.weeklyWords(context.WEEKLY_RED_WORDS), function (word) {
     return String(word.id);
@@ -189,7 +190,8 @@ test('the weekly block lists each dated week and only accepts the documented sha
     'rw-2w-2026-10-26-because',
     'rw-2w-2026-10-26-very',
     'rw-2w-2026-11-02-door',
-    'rw-2w-2026-11-02-car'
+    'rw-2w-2026-11-02-car',
+    'rw-2w-2026-12-07-through'
   ]);
   assert.equal(Garden.validateWeekly(context.WEEKLY_RED_WORDS).ok, true);
   assert.equal(Garden.validateWeekly([{ weekOf: '2026-10-30', words: ['world', 'I'] }]).ok, true);
